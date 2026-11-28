@@ -7,15 +7,31 @@ function renderCartContents() {
   // if nothing is stored yet, getLocalStorage returns null, so fall back to an empty array
   const cartItems = getLocalStorage('so-cart') || [];
   const productList = document.querySelector('.product-list');
+  const cartFooter = document.querySelector('.cart-footer');
 
   // show a friendly message instead of an empty page when the cart has no items
   if (cartItems.length === 0) {
     productList.innerHTML = '<li class="cart-empty">Your cart is empty.</li>';
+    cartFooter.hidden = true;
     return;
   }
 
   const htmlItems = cartItems.map((item) => cartItemTemplate(item));
   productList.innerHTML = htmlItems.join('');
+
+  renderCartTotal(cartItems, cartFooter);
+}
+
+// add up the price of every item in the cart and show the total with the checkout button
+function renderCartTotal(cartItems, cartFooter) {
+  // each entry in the cart is one unit, so the total is the sum of all FinalPrice values
+  const total = cartItems.reduce(
+    (sum, item) => sum + Number(item.FinalPrice),
+    0,
+  );
+
+  document.querySelector('#cartTotal').textContent = total.toFixed(2);
+  cartFooter.hidden = false;
 }
 
 function cartItemTemplate(item) {

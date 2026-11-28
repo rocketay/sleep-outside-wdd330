@@ -21,6 +21,15 @@
         <h2>My Cart</h2>
 
         <ul class="product-list"></ul>
+
+        <!-- hidden by default, cart.js shows it only when the cart has items -->
+        <div class="cart-footer" hidden>
+          <p class="cart-total">Total: $<span id="cartTotal">0.00</span></p>
+
+          <a href="/checkout/index.html" class="checkout-button">
+            Proceed to Checkout
+          </a>
+        </div>
       </section>
     </main>
 
