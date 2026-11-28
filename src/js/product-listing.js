@@ -1,4 +1,4 @@
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ExternalServices.mjs';
 import ProductList from './ProductList.mjs';
 import { getParam, loadHeaderFooter } from './utils.mjs';
 
@@ -18,7 +18,7 @@ document.title = `Sleep Outside | ${categoryName}`;
 document.querySelector('.title').textContent = `Top Products: ${categoryName}`;
 
 // create the data source, find the element to render in, and build the list
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 const listElement = document.querySelector('.product-list');
 const myList = new ProductList(category, dataSource, listElement);
 myList.init();

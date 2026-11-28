@@ -9,7 +9,7 @@ function convertToJson(res) {
   }
 }
 
-export default class ProductData {
+export default class ExternalServices {
   // get all the products of a category (tents, backpacks, sleeping-bags, hammocks)
   async getData(category) {
     const response = await fetch(`${baseURL}products/search/${category}`);
@@ -22,5 +22,20 @@ export default class ProductData {
     const response = await fetch(`${baseURL}product/${id}`);
     const data = await convertToJson(response);
     return data.Result;
+  }
+
+  // send the order to the server with a POST request and return the server response
+  async checkout(payload) {
+    const options = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      // the server expects JSON, so the order object has to be stringified
+      body: JSON.stringify(payload),
+    };
+
+    const response = await fetch(`${baseURL}checkout`, options);
+    return convertToJson(response);
   }
 }
